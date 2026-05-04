@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="LapkiVet — круглосуточная ветеринарная клиника в Санкт-Петербурге. Высококачественная медицинская помощь для вашего питомца."/>
+  <title>LapkiVet — Ветеринарная клиника</title>
+  <link rel="stylesheet" href="/style.css?v=20260504-1834"/>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <div class="wrap">
+    <a href="/" class="logo" aria-label="LapkiVet">
+      <div class="logo-icon" aria-hidden="true">
+        <div class="logo-paw"></div>
+      </div>
+      LapkiVet
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">О клинике</a></li>
+      <li><a href="#promos">Акции</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+
+    <a href="#" class="nav-wa" id="nav-wa-link">
+      <span class="nav-wa-dot">💬</span>
+      Связаться в WhatsApp
+    </a>
+
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">О клинике</a>
+  <a href="#promos" onclick="closeMobile()">Акции</a>
+  <a href="#services" onclick="closeMobile()">Услуги</a>
+  <a href="#contacts" onclick="closeMobile()">Контакты</a>
+  <a href="#booking" onclick="closeMobile()" style="background:var(--navy);color:#fff;border-color:var(--navy)">Записаться</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="wrap">
+
+    <!-- Left panel -->
+    <div class="hero-left">
+      <p class="hero-address">
+        <span class="hero-address-icon">📍</span>
+        <span id="hero-address">г. Санкт-Петербург, пр. Науки 17к2</span>
+      </p>
+      <div class="hero-divider"></div>
+      <p class="hero-tag">Ветеринарная клиника с душой</p>
+      <h1 class="hero-title">Круглосуточная ветеринарная клиника</h1>
+      <p class="hero-desc">Высококачественная медицинская помощь для вашего питомца в дружелюбной и заботливой атмосфере.</p>
+      <a href="#booking" class="hero-cta">Записаться на приём</a>
+    </div>
+
+    <!-- Right panel -->
+    <div class="hero-right">
+
+      <!-- Gallery -->
+      <div class="gallery-wrap">
+        <div class="gallery-track" id="galleryTrack">
+          <!-- slides injected by JS -->
+        </div>
+        <button class="gallery-arrow prev" id="galPrev" aria-label="Назад">&#8592;</button>
+        <button class="gallery-arrow next" id="galNext" aria-label="Вперёд">&#8594;</button>
+        <div class="gallery-dots" id="galleryDots"></div>
+      </div>
+
+      <!-- Insurance + Emergency cards -->
+      <div class="hero-cards">
+        <div class="hero-insurance">
+          <p class="hero-insurance-title">Страхование жизни на операциях*</p>
+          <p class="hero-insurance-desc">Проводим операции с финансовой ответственностью за жизнь животного с гарантией результата.</p>
+        </div>
+        <div class="hero-emergency">
+          <p class="hero-emergency-title">Скорая помощь</p>
+          <p class="hero-emergency-desc">Животное в тяжёлом состоянии и нужна экстренная помощь.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <p class="about-tag">Забота о животных</p>
+    <p class="about-quote">
+      Забота о животных — это не только профессия, но и призвание. В нашей клинике созданы все условия для того, чтобы ваш питомец чувствовал себя как дома.
+    </p>
+    <p style="text-align:center;font-size:13px;font-weight:500;color:var(--blue);max-width:342px;margin:0 auto 24px">
+      Наш дружелюбный персонал с радостью окажет любую помощь и поддержку.
+    </p>
+
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card fade-in">
+        <div class="doctor-avatars" id="doctorAvatars">
+          <span class="avatar-placeholder">😸</span>
+          <span class="avatar-placeholder">🐶</span>
+          <span class="avatar-placeholder">🐇</span>
+          <span class="avatar-placeholder">🦜</span>
+        </div>
+        <p class="stat-num">&gt;1 000 пациентов</p>
+        <p class="stat-desc">наши специалисты оперируют в клинике ежегодно</p>
+      </div>
+      <div class="stat-card fade-in">
+        <p class="stat-num">&gt;10 лет</p>
+        <p class="stat-desc">помогаем питомцам быть здоровыми</p>
+      </div>
+      <div class="stat-card fade-in">
+        <p class="stat-num">&gt;30 ветеринаров</p>
+        <p class="stat-desc">квалифицированные и опытные специалисты</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROMOTIONS ═══ -->
+<section class="promos" id="promos">
+  <div class="wrap">
+    <div class="promos-inner">
+      <div class="promos-cta-row">
+        <h2 class="section-title">Актуальные акции и специальные предложения</h2>
+        <a href="#booking" class="promos-cta">Записаться на приём</a>
+      </div>
+      <div class="promos-grid" id="promosGrid">
+        <!-- injected by JS -->
+        <div class="promo-card">
+          <p class="promo-badge">−30%</p>
+          <p class="promo-tag">«Знакомство с клиникой»</p>
+          <p class="promo-title">Первый приём 1 680 руб. <s>вместо 2 400 руб.</s></p>
+          <a href="#booking" class="promo-more">Подробнее</a>
+        </div>
+        <div class="promo-card">
+          <p class="promo-badge">−15%</p>
+          <p class="promo-tag">«для пенсионеров»</p>
+          <p class="promo-title">Скидка на все услуги клиники</p>
+          <a href="#booking" class="promo-more">Подробнее</a>
+        </div>
+        <div class="promo-card">
+          <p class="promo-badge">−2 200 руб.</p>
+          <p class="promo-tag">«подготовка к наркозу»</p>
+          <p class="promo-title">УЗИ сердца в подарок перед операцией под наркозом</p>
+          <a href="#booking" class="promo-more">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <h2 class="section-title dark">Услуги и стоимость</h2>
+    <div class="services-grid" id="servicesGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING ═══ -->
+<section class="booking" id="booking">
+  <div class="wrap">
+    <div class="booking-inner">
+
+      <!-- Left photo side -->
+      <div class="booking-photo">
+        <div class="booking-logo-area">
+          <div class="logo-icon"><div class="logo-paw"></div></div>
+          <span class="booking-logo-name">LapkiVet</span>
+        </div>
+        <div class="booking-pet-img fallback">🐾</div>
+        <div class="booking-small-img fallback">🐱</div>
+      </div>
+
+      <!-- Right form side -->
+      <div class="booking-form-area">
+        <div class="booking-divider"></div>
+        <h2 class="booking-title">Запишите своего питомца на приём</h2>
+        <p class="booking-sub">Наш администратор свяжется с вами для согласования времени визита.</p>
+
+        <div class="form-field-wrap">
+          <input class="form-field" id="fName" type="text" placeholder="Имя" autocomplete="name"/>
+          <span class="form-field-icon">👤</span>
+        </div>
+        <div class="form-field-wrap">
+          <input class="form-field" id="fPhone" type="tel" placeholder="Номер телефона" autocomplete="tel"/>
+          <span class="form-field-icon">📱</span>
+        </div>
+        <p class="phone-region" id="fPhoneRegion"></p>
+        <div class="form-field-wrap">
+          <select class="form-field" id="fService">
+            <option value="">Выберите услугу</option>
+          </select>
+          <span class="form-field-icon">▾</span>
+        </div>
+        <div class="form-field-wrap">
+          <input class="form-field" id="fDate" type="date"/>
+          <span class="form-field-icon">📅</span>
+        </div>
+
+        <label class="form-agree">
+          <input type="checkbox" id="fAgree"/>
+          Я согласен(а) на обработку персональных данных в соответствии с политикой конфиденциальности
+        </label>
+
+        <button class="form-submit" id="formSubmit">Записаться</button>
+        <p class="form-msg" id="formMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACTS ═══ -->
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <h2 class="section-title dark">Контакты клиники LapkiVet</h2>
+
+    <div class="contacts-grid">
+      <div class="contact-card fade-in">
+        <div class="contact-icon blue-icon">📍</div>
+        <p class="contact-title" id="c-address">г. Санкт-Петербург,<br>пр. Науки 17к2</p>
+        <p class="contact-sub" id="c-metro">м. Академическая</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon blue-icon">📞</div>
+        <p class="contact-title" id="c-phone">+7 (988) 988-88-88</p>
+        <p class="contact-sub">Звонки принимаем круглосуточно</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon blue-icon">✉️</div>
+        <p class="contact-title" id="c-email">info@lapkivet.ru</p>
+        <p class="contact-sub">Ответим в течение часа</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon blue-icon">🕐</div>
+        <p class="contact-title" id="c-hours">Работаем<br>круглосуточно</p>
+        <p class="contact-sub">Без выходных и праздников</p>
+      </div>
+    </div>
+
+    <div class="contacts-row2">
+      <div class="contact-card dark fade-in">
+        <div class="contact-icon" style="background:var(--bg);font-size:18px">💬</div>
+        <p class="contact-title">Написать в WhatsApp</p>
+        <p class="contact-sub">Быстрый ответ в мессенджере</p>
+        <a href="#" id="c-wa" class="promo-more" style="margin-top:8px">Написать</a>
+      </div>
+      <div class="contact-card dark fade-in">
+        <div class="contact-icon" style="background:var(--bg);font-size:18px">✈️</div>
+        <p class="contact-title">Написать в Telegram</p>
+        <p class="contact-sub">Канал клиники и поддержка</p>
+        <a href="#" id="c-tg" class="promo-more" style="margin-top:8px">Написать</a>
+      </div>
+      <div class="contact-card map-card fade-in">
+        <iframe
+          title="Карта клиники LapkiVet"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Санкт-Петербург,+проспект+Науки+17к2&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-pets" aria-hidden="true">
+    <span>🐶</span>
+    <span>🐱</span>
+  </div>
+  <div class="footer-top">
+    <a href="/" class="footer-logo">
+      <div class="logo-icon"><div class="logo-paw"></div></div>
+      LapkiVet
+    </a>
+    <p class="footer-tagline">Круглосуточная ветеринарная клиника</p>
+    <nav class="footer-nav">
+      <a href="#about">О клинике</a>
+      <a href="#promos">Акции</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>2024 ЛапкиВет</span>
+    <span id="footer-policy" style="cursor:pointer">Политика конфиденциальности</span>
+    <span>Разработка сайта Anna Cherkasskaya</span>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* ── Helpers ── */
+const $ = id => document.getElementById(id);
+const API = async (url, opts={}) => {
+  try {
+    const r = await fetch(url, {headers:{'Content-Type':'application/json'}, ...opts});
+    return await r.json();
+  } catch { return {ok:false, error:'Нет связи с сервером'} }
+};
+
+function showToast(msg, type='success') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = 'toast', 3500);
+}
+
+/* ── Burger ── */
+$('burger').addEventListener('click', () => {
+  const m = $('mobileMenu'), b = $('burger');
+  m.classList.toggle('open');
+  b.classList.toggle('open');
+});
+function closeMobile() {
+  $('mobileMenu').classList.remove('open');
+  $('burger').classList.remove('open');
+}
+
+/* ── Gallery ── */
+let galSlides = [], galIdx = 0, galTimer;
+
+function renderGallery(slides) {
+  const track = $('galleryTrack');
+  const dots  = $('galleryDots');
+  track.innerHTML = '';
+  dots.innerHTML  = '';
+
+  slides.forEach((s, i) => {
+    const slide = document.createElement('div');
+    slide.className = `gallery-slide g-s${(i%4)+1}`;
+    if (s.url) {
+      const img = document.createElement('img');
+      img.src = s.url;
+      img.alt = s.alt || '';
+      img.onerror = () => { img.remove(); slide.textContent = ['🐶','🐱','🐾','🦊'][i%4]; };
+      slide.appendChild(img);
+    } else {
+      slide.textContent = ['🐶','🐱','🐾','🦊'][i%4];
+    }
+    track.appendChild(slide);
+
+    const dot = document.createElement('button');
+    dot.className = 'g-dot' + (i===0?' active':'');
+    dot.addEventListener('click', () => galTo(i));
+    dots.appendChild(dot);
+  });
+  galSlides = slides;
+  galTo(0);
+  startAutoplay();
+}
+
+function galTo(idx) {
+  galIdx = (idx + galSlides.length) % galSlides.length;
+  $('galleryTrack').style.transform = `translateX(-${galIdx*100}%)`;
+  document.querySelectorAll('.g-dot').forEach((d,i) =>
+    d.classList.toggle('active', i===galIdx));
+}
+
+function startAutoplay() {
+  clearInterval(galTimer);
+  galTimer = setInterval(() => galTo(galIdx+1), 4000);
+}
+
+$('galPrev').addEventListener('click', () => { galTo(galIdx-1); startAutoplay(); });
+$('galNext').addEventListener('click', () => { galTo(galIdx+1); startAutoplay(); });
+
+/* ── Phone region detect ── */
+const phoneRegionMap = [
+  { prefix: '495', label: 'Москва' },
+  { prefix: '499', label: 'Москва' },
+  { prefix: '812', label: 'Санкт-Петербург' },
+  { prefix: '383', label: 'Новосибирск' },
+  { prefix: '343', label: 'Екатеринбург' },
+  { prefix: '846', label: 'Самара' },
+  { prefix: '861', label: 'Краснодар' },
+  { prefix: '863', label: 'Ростов-на-Дону' },
+];
+
+function detectRegionFromPhone(rawPhone) {
+  const digits = (rawPhone || '').replace(/\D/g, '');
+  if (!digits) return '';
+
+  let normalized = digits;
+  if (normalized.startsWith('8') && normalized.length === 11) normalized = '7' + normalized.slice(1);
+  if (normalized.startsWith('7') && normalized.length === 11) {
+    const code = normalized.slice(1, 4);
+    const found = phoneRegionMap.find(x => x.prefix === code);
+    if (found) return `Регион: ${found.label}`;
+    return 'Регион: Россия';
+  }
+  if (normalized.startsWith('375')) return 'Регион: Беларусь';
+  if (normalized.startsWith('380')) return 'Регион: Украина';
+  if (normalized.startsWith('998')) return 'Регион: Узбекистан';
+  if (normalized.startsWith('996')) return 'Регион: Кыргызстан';
+  if (normalized.startsWith('994')) return 'Регион: Азербайджан';
+  if (normalized.startsWith('995')) return 'Регион: Грузия';
+  return '';
+}
+
+const phoneInput = $('fPhone');
+const phoneRegion = $('fPhoneRegion');
+phoneInput.addEventListener('input', () => {
+  phoneRegion.textContent = detectRegionFromPhone(phoneInput.value);
+});
+
+/* ── Services ── */
+function renderServices(svcs, slides=[]) {
+  const grid = $('servicesGrid');
+  grid.innerHTML = '';
+  svcs.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'svc-card fade-in';
+    const pic = slides.length ? slides[(s.id || 0) % slides.length] : null;
+    if (pic && pic.url) {
+      card.classList.add('has-photo');
+      card.style.backgroundImage = `url("${pic.url}")`;
+    }
+    card.innerHTML = `
+      <div class="svc-icon">${s.icon||'🩺'}</div>
+      <div>
+        <p class="svc-name">${s.name}</p>
+        <p class="svc-price">от ${s.price_from?.toLocaleString('ru-RU')} руб.</p>
+      </div>`;
+    grid.appendChild(card);
+  });
+  observeFade();
+}
+
+/* ── Promotions ── */
+function renderPromos(promos) {
+  const grid = $('promosGrid');
+  if (!promos.length) return;
+  grid.innerHTML = '';
+  promos.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'promo-card';
+    card.innerHTML = `
+      <p class="promo-badge">${p.discount}</p>
+      <p class="promo-tag">${p.tag}</p>
+      <p class="promo-title">${p.title}</p>
+      ${p.description ? `<p class="promo-desc">${p.description}</p>` : ''}
+      <a href="#booking" class="promo-more">Подробнее</a>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ── Contacts ── */
+function renderContacts(c) {
+  if (c.address) { $('c-address').innerHTML = c.address.replace(',','<br>'); $('hero-address').textContent = c.address; }
+  if (c.metro)   $('c-metro').textContent = c.metro;
+  if (c.phone)   $('c-phone').textContent = c.phone;
+  if (c.email)   $('c-email').textContent = c.email;
+  if (c.hours)   $('c-hours').innerHTML = c.hours;
+  if (c.whatsapp){ $('c-wa').href = c.whatsapp; $('nav-wa-link').href = c.whatsapp; }
+  if (c.telegram) $('c-tg').href = c.telegram;
+}
+
+function applyGalleryToSecondaryBlocks(slides) {
+  if (!slides.length) return;
+  const pet = document.querySelector('.booking-pet-img');
+  const small = document.querySelector('.booking-small-img');
+  if (pet && slides[1]?.url) {
+    pet.textContent = '';
+    pet.style.backgroundImage = `url("${slides[1].url}")`;
+    pet.style.backgroundSize = 'cover';
+    pet.style.backgroundPosition = 'center';
+  }
+  if (small && slides[2]?.url) {
+    small.textContent = '';
+    small.style.backgroundImage = `url("${slides[2].url}")`;
+    small.style.backgroundSize = 'cover';
+    small.style.backgroundPosition = 'center';
+  }
+}
+
+/* ── Service select ── */
+function populateSelect(svcs) {
+  const sel = $('fService');
+  svcs.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s.name;
+    o.textContent = s.name;
+    sel.appendChild(o);
+  });
+}
+
+/* ── Booking form ── */
+$('formSubmit').addEventListener('click', async () => {
+  const name    = $('fName').value.trim();
+  const phone   = $('fPhone').value.trim();
+  const service = $('fService').value;
+  const date    = $('fDate').value;
+  const agree   = $('fAgree').checked;
+  const msg     = $('formMsg');
+
+  if (!name||!phone||!service||!date) {
+    msg.className='form-msg err'; msg.textContent='Заполните все поля'; return;
+  }
+  if (!agree) {
+    msg.className='form-msg err'; msg.textContent='Необходимо ваше согласие'; return;
+  }
+
+  $('formSubmit').disabled = true;
+  const res = await API('/api/appointments', {
+    method:'POST',
+    body: JSON.stringify({name,phone,service,date,agree})
+  });
+  $('formSubmit').disabled = false;
+
+  if (res.ok) {
+    msg.className='form-msg ok'; msg.textContent=res.msg||'Заявка принята!';
+    showToast('✅ Заявка принята! Ожидайте звонка.');
+    $('fName').value=''; $('fPhone').value='';
+    $('fService').selectedIndex=0; $('fDate').value=''; $('fAgree').checked=false;
+  } else {
+    msg.className='form-msg err'; msg.textContent=res.error||'Ошибка';
+  }
+});
+
+/* ── Scroll fade animations ── */
+function observeFade() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+  }, {threshold:.1});
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+}
+
+/* ── Date min ── */
+const today = new Date().toISOString().split('T')[0];
+$('fDate').min = today;
+
+/* ── Load all data ── */
+async function loadAll() {
+  const [galR, svcR, promoR, contR] = await Promise.all([
+    API('/api/gallery'),
+    API('/api/services'),
+    API('/api/promotions'),
+    API('/api/contacts'),
+  ]);
+
+  // Gallery
+  const slides = galR.ok && galR.data.length ? galR.data
+    : [{url:'',alt:'🐶'},{url:'',alt:'🐱'},{url:'',alt:'🐾'},{url:'',alt:'🦊'}];
+  renderGallery(slides);
+
+  // Services
+  if (svcR.ok && svcR.data.length) {
+    renderServices(svcR.data, slides);
+    populateSelect(svcR.data);
+  }
+
+  // Promotions
+  if (promoR.ok && promoR.data.length) renderPromos(promoR.data);
+
+  // Contacts
+  if (contR.ok) renderContacts(contR.data);
+  applyGalleryToSecondaryBlocks(slides);
+
+  observeFade();
+}
+
+loadAll();
+</script>
+</body>
+</html>

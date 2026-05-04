@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LapkiVet — Админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#F5EFEC;--navy:#274B9C;--blue:#4A72C9;--blue-mid:#6C91E3;
+      --blue-light:#96B3F1;--blue-pale:#CBD9F8;--card:#E1E1EE;
+      --white:#FFFFFF;--pink:#E191DC;
+      --danger:#ff4d6d;--success:#2ecc71;--warn:#f39c12;
+      --r:12px;--shadow:0 4px 20px rgba(39,75,156,.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Manrope',sans-serif;background:#f0f2f8;color:#1a1f36;min-height:100vh}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font-family:inherit}
+
+    /* ── LOGIN ── */
+    .login-screen{
+      position:fixed;inset:0;background:var(--navy);
+      display:flex;align-items:center;justify-content:center;z-index:999;
+    }
+    .login-box{
+      background:var(--white);border-radius:24px;
+      padding:48px 40px;width:360px;text-align:center;
+    }
+    .login-logo{font-size:36px;margin-bottom:8px}
+    .login-box h1{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:4px}
+    .login-box p{font-size:13px;color:var(--blue);margin-bottom:28px}
+    .login-input{
+      width:100%;padding:14px 16px;border:1px solid var(--card);
+      border-radius:var(--r);font-size:15px;outline:none;
+      transition:border-color .2s;margin-bottom:12px;
+    }
+    .login-input:focus{border-color:var(--blue)}
+    .login-btn{
+      width:100%;padding:14px;background:var(--navy);color:var(--white);
+      border:none;border-radius:var(--r);font-size:15px;font-weight:600;
+      cursor:pointer;transition:opacity .2s;
+    }
+    .login-btn:hover{opacity:.88}
+    .login-err{color:var(--danger);font-size:13px;margin-top:8px;min-height:18px}
+
+    /* ── LAYOUT ── */
+    .layout{display:flex;min-height:100vh}
+
+    /* ── SIDEBAR ── */
+    .sidebar{
+      width:240px;background:var(--navy);flex-shrink:0;
+      display:flex;flex-direction:column;padding:24px 0;position:sticky;
+      top:0;height:100vh;overflow-y:auto;
+    }
+    .sb-logo{
+      display:flex;align-items:center;gap:10px;
+      padding:0 20px 28px;font-weight:700;font-size:16px;color:var(--white);
+    }
+    .sb-logo-icon{
+      width:32px;height:32px;background:rgba(255,255,255,.15);
+      border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;
+    }
+    .sb-label{
+      font-size:11px;font-weight:600;text-transform:uppercase;
+      letter-spacing:.08em;color:var(--blue-light);
+      padding:0 20px 8px;margin-top:8px;
+    }
+    .sb-link{
+      display:flex;align-items:center;gap:10px;
+      padding:11px 20px;font-size:14px;color:rgba(255,255,255,.75);
+      cursor:pointer;border:none;background:none;width:100%;text-align:left;
+      transition:background .15s,color .15s;border-radius:0;
+    }
+    .sb-link:hover{background:rgba(255,255,255,.08);color:var(--white)}
+    .sb-link.active{background:rgba(255,255,255,.15);color:var(--white);font-weight:600}
+    .sb-link-icon{font-size:16px;width:20px;text-align:center}
+    .sb-divider{height:1px;background:rgba(255,255,255,.1);margin:12px 20px}
+    .sb-bottom{margin-top:auto;padding:0 20px}
+    .sb-back{
+      display:flex;align-items:center;gap:8px;
+      font-size:13px;color:var(--blue-pale);
+      cursor:pointer;padding:10px 0;
+    }
+    .sb-back:hover{color:var(--white)}
+
+    /* ── MAIN ── */
+    .main{flex:1;overflow-y:auto}
+    .topbar{
+      background:var(--white);padding:16px 28px;
+      display:flex;align-items:center;justify-content:space-between;
+      border-bottom:1px solid #e8ecf4;position:sticky;top:0;z-index:10;
+    }
+    .topbar h1{font-size:18px;font-weight:700;color:var(--navy)}
+    .topbar-right{display:flex;align-items:center;gap:12px}
+    .badge{
+      background:var(--danger);color:var(--white);
+      border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;
+    }
+    .logout-btn{
+      background:var(--card);border:none;border-radius:8px;
+      padding:8px 14px;font-size:13px;cursor:pointer;
+      transition:background .2s;
+    }
+    .logout-btn:hover{background:#d4d9ec}
+
+    .content{padding:28px}
+
+    /* ── STAT CARDS ── */
+    .stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
+    .stat-box{
+      background:var(--white);border-radius:var(--r);padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .stat-box-val{font-size:28px;font-weight:700;color:var(--navy)}
+    .stat-box-label{font-size:12px;color:#6b7a99;margin-top:4px}
+
+    /* ── PANEL ── */
+    .panel{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+    .panel-head{
+      padding:16px 20px;border-bottom:1px solid #e8ecf4;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .panel-head h2{font-size:15px;font-weight:700;color:var(--navy)}
+
+    /* ── TABLE ── */
+    .tbl{width:100%;border-collapse:collapse;font-size:13px}
+    .tbl th{
+      text-align:left;padding:10px 16px;
+      background:#f8f9fc;color:#6b7a99;font-weight:600;
+      border-bottom:1px solid #e8ecf4;
+    }
+    .tbl td{padding:12px 16px;border-bottom:1px solid #f0f2f8;vertical-align:middle}
+    .tbl tr:last-child td{border-bottom:0}
+    .tbl tr:hover td{background:#fafbfe}
+
+    /* ── STATUS BADGES ── */
+    .status{
+      display:inline-flex;align-items:center;
+      padding:4px 10px;border-radius:20px;
+      font-size:12px;font-weight:600;
+    }
+    .status.new{background:#fff3cd;color:#856404}
+    .status.done{background:#d1e7dd;color:#0a3622}
+    .status.cancel{background:#f8d7da;color:#842029}
+
+    /* ── BUTTONS ── */
+    .btn{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:8px 14px;border-radius:8px;font-size:13px;
+      font-weight:500;cursor:pointer;border:none;transition:opacity .2s,transform .15s;
+    }
+    .btn:hover{opacity:.85;transform:translateY(-1px)}
+    .btn-primary{background:var(--navy);color:var(--white)}
+    .btn-success{background:var(--success);color:var(--white)}
+    .btn-danger{background:var(--danger);color:var(--white)}
+    .btn-warn{background:var(--warn);color:var(--white)}
+    .btn-ghost{background:var(--card);color:var(--navy)}
+    .btn-sm{padding:5px 10px;font-size:12px}
+
+    /* ── FORM ROW ── */
+    .form-row{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px;background:#f8f9fc;border-bottom:1px solid #e8ecf4}
+    .form-row input,.form-row select,.form-row textarea{
+      flex:1;min-width:140px;padding:9px 12px;
+      border:1px solid #d4d9ec;border-radius:8px;font-size:13px;outline:none;
+      background:var(--white);transition:border-color .2s;
+    }
+    .form-row input:focus,.form-row select:focus{border-color:var(--blue)}
+    .form-row textarea{min-height:70px;resize:vertical}
+
+    /* ── TOGGLE ── */
+    .toggle{position:relative;display:inline-block;width:38px;height:20px}
+    .toggle input{opacity:0;width:0;height:0}
+    .toggle-slider{
+      position:absolute;inset:0;background:#ccc;border-radius:20px;cursor:pointer;
+      transition:.3s;
+    }
+    .toggle-slider::before{
+      content:'';position:absolute;width:14px;height:14px;
+      background:var(--white);border-radius:50%;left:3px;top:3px;transition:.3s;
+    }
+    .toggle input:checked+.toggle-slider{background:var(--success)}
+    .toggle input:checked+.toggle-slider::before{transform:translateX(18px)}
+
+    /* ── TOAST ── */
+    .adm-toast{
+      position:fixed;bottom:24px;right:24px;z-index:9999;
+      padding:12px 18px;border-radius:10px;font-size:14px;
+      color:var(--white);box-shadow:0 8px 24px rgba(0,0,0,.15);
+      transform:translateY(60px);opacity:0;
+      transition:.3s cubic-bezier(.4,0,.2,1);
+    }
+    .adm-toast.show{transform:none;opacity:1}
+    .adm-toast.ok{background:var(--success)}
+    .adm-toast.err{background:var(--danger)}
+
+    /* sections */
+    .section{display:none}
+    .section.active{display:block}
+
+    @media(max-width:900px){
+      .sidebar{display:none}
+      .stat-row{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">🐾</div>
+    <h1>LapkiVet Admin</h1>
+    <p>Введите пароль для доступа в панель</p>
+    <input class="login-input" id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password"/>
+    <button class="login-btn" id="loginBtn">Войти</button>
+    <p class="login-err" id="loginErr"></p>
+  </div>
+</div>
+
+<!-- ── MAIN APP ── -->
+<div class="layout" id="appLayout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">🐾</div>
+      LapkiVet
+    </div>
+    <p class="sb-label">Управление</p>
+    <button class="sb-link active" data-section="dashboard"><span class="sb-link-icon">📊</span>Дашборд</button>
+    <button class="sb-link" data-section="appointments"><span class="sb-link-icon">📋</span>Записи <span id="sb-new-count" style="margin-left:auto;background:#ff4d6d;color:#fff;border-radius:20px;padding:1px 7px;font-size:11px;display:none">0</span></button>
+    <p class="sb-label">Контент</p>
+    <button class="sb-link" data-section="services"><span class="sb-link-icon">🩺</span>Услуги</button>
+    <button class="sb-link" data-section="promos"><span class="sb-link-icon">🎟️</span>Акции</button>
+    <button class="sb-link" data-section="gallery"><span class="sb-link-icon">🖼️</span>Галерея</button>
+    <button class="sb-link" data-section="contacts"><span class="sb-link-icon">📞</span>Контакты</button>
+    <div class="sb-divider"></div>
+    <div class="sb-bottom">
+      <a href="/" class="sb-back">← На сайт</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Дашборд</h1>
+      <div class="topbar-right">
+        <span id="newBadge" class="badge" style="display:none">0 новых</span>
+        <button class="logout-btn" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ─ Dashboard ─ -->
+      <div class="section active" id="sec-dashboard">
+        <div class="stat-row" id="statRow">
+          <div class="stat-box"><div class="stat-box-val" id="st-total">—</div><div class="stat-box-label">Всего записей</div></div>
+          <div class="stat-box"><div class="stat-box-val" id="st-new" style="color:var(--warn)">—</div><div class="stat-box-label">Новые</div></div>
+          <div class="stat-box"><div class="stat-box-val" id="st-done" style="color:var(--success)">—</div><div class="stat-box-label">Выполнено</div></div>
+          <div class="stat-box"><div class="stat-box-val" id="st-svc">—</div><div class="stat-box-label">Услуг</div></div>
+          <div class="stat-box"><div class="stat-box-val" id="st-promo">—</div><div class="stat-box-label">Акций</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Последние записи</h2><button class="btn btn-ghost btn-sm" onclick="switchSection('appointments')">Все записи →</button></div>
+          <table class="tbl"><thead><tr><th>Имя</th><th>Телефон</th><th>Услуга</th><th>Дата</th><th>Статус</th></tr></thead>
+          <tbody id="dashAppts"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ─ Appointments ─ -->
+      <div class="section" id="sec-appointments">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Записи на приём</h2>
+            <button class="btn btn-ghost btn-sm" onclick="loadAppts()">↻ Обновить</button>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Имя</th><th>Телефон</th><th>Услуга</th><th>Дата</th><th>Статус</th><th>Создано</th><th>Действия</th></tr></thead>
+            <tbody id="apptsTbl"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─ Services ─ -->
+      <div class="section" id="sec-services">
+        <div class="panel">
+          <div class="panel-head"><h2>Услуги</h2></div>
+          <div class="form-row" id="svcForm">
+            <input id="svc-name" placeholder="Название услуги" style="flex:2"/>
+            <input id="svc-price" type="number" placeholder="Цена от (руб.)" min="0"/>
+            <input id="svc-cat" placeholder="Категория"/>
+            <input id="svc-icon" placeholder="Иконка" style="max-width:80px"/>
+            <button class="btn btn-primary" onclick="addService()">+ Добавить</button>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Иконка</th><th>Название</th><th>Категория</th><th>Цена от</th><th>Активно</th><th>Действия</th></tr></thead>
+            <tbody id="svcTbl"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─ Promotions ─ -->
+      <div class="section" id="sec-promos">
+        <div class="panel">
+          <div class="panel-head"><h2>Акции</h2></div>
+          <div class="form-row">
+            <input id="promo-title" placeholder="Заголовок акции" style="flex:2"/>
+            <input id="promo-tag" placeholder="Тег (напр. «для пенсионеров»)"/>
+            <input id="promo-discount" placeholder="Скидка (−30%)" style="max-width:110px"/>
+            <input id="promo-desc" placeholder="Описание"/>
+            <button class="btn btn-primary" onclick="addPromo()">+ Добавить</button>
+          </div>
+          <table class="tbl">
+            <thead><tr><th>Заголовок</th><th>Тег</th><th>Скидка</th><th>Активно</th><th>Действия</th></tr></thead>
+            <tbody id="promoTbl"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ─ Gallery ─ -->
+      <div class="section" id="sec-gallery">
+        <div class="panel">
+          <div class="panel-head"><h2>Галерея (слайды)</h2></div>
+          <div class="form-row">
+            <input id="gal-url" placeholder="URL изображения" style="flex:3"/>
+            <input id="gal-alt" placeholder="Подпись (alt)"/>
+            <input id="gal-order" type="number" placeholder="Порядок" style="max-width:90px" value="0"/>
+            <button class="btn btn-primary" onclick="addGallery()">+ Добавить</button>
+          </div>
+          <div id="galGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;padding:16px"></div>
+        </div>
+      </div>
+
+      <!-- ─ Contacts ─ -->
+      <div class="section" id="sec-contacts">
+        <div class="panel">
+          <div class="panel-head"><h2>Контактная информация</h2></div>
+          <div style="padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px" id="contactsForm">
+            <!-- injected -->
+          </div>
+          <div style="padding:0 20px 20px">
+            <button class="btn btn-primary" onclick="saveContacts()">💾 Сохранить контакты</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<!-- Toast -->
+<div class="adm-toast" id="adm-toast"></div>
+
+<script>
+/* ── State ── */
+let TOKEN = '';
+const TITLES = {dashboard:'Дашборд',appointments:'Записи на приём',
+  services:'Услуги',promos:'Акции',gallery:'Галерея',contacts:'Контакты'};
+
+/* ── Helpers ── */
+const $ = id => document.getElementById(id);
+const API = async (url, opts={}) => {
+  const headers = {'Content-Type':'application/json'};
+  if (TOKEN) headers['X-Admin-Token'] = TOKEN;
+  try {
+    const r = await fetch(url, {...opts, headers});
+    return await r.json();
+  } catch { return {ok:false, error:'Нет связи'} }
+};
+
+function toast(msg, type='ok') {
+  const t = $('adm-toast');
+  t.textContent = msg; t.className = `adm-toast ${type} show`;
+  setTimeout(() => t.className = 'adm-toast', 3000);
+}
+
+function fmt(d) { return d ? new Date(d).toLocaleDateString('ru-RU') : '—'; }
+function fmtDT(d) { return d ? new Date(d).toLocaleString('ru-RU') : '—'; }
+function escHtml(s) { return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) }
+
+/* ── Login ── */
+async function login() {
+  const pwd = $('loginPass').value.trim();
+  if (!pwd) return;
+  const res = await fetch('/api/admin/login', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({password:pwd})
+  }).then(r=>r.json()).catch(()=>({ok:false}));
+
+  if (res.ok) {
+    TOKEN = res.token;
+    $('loginScreen').style.display = 'none';
+    $('appLayout').style.display   = 'flex';
+    loadDashboard();
+  } else {
+    $('loginErr').textContent = res.error || 'Неверный пароль';
+    setTimeout(() => $('loginErr').textContent='', 3000);
+  }
+}
+$('loginBtn').addEventListener('click', login);
+$('loginPass').addEventListener('keydown', e => e.key==='Enter' && login());
+$('logoutBtn').addEventListener('click', () => {
+  TOKEN=''; $('loginScreen').style.display='flex'; $('appLayout').style.display='none';
+});
+
+/* ── Navigation ── */
+function switchSection(name) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sb-link').forEach(b=>b.classList.remove('active'));
+  $(`sec-${name}`).classList.add('active');
+  document.querySelector(`[data-section="${name}"]`).classList.add('active');
+  $('pageTitle').textContent = TITLES[name] || name;
+  if (name==='dashboard')    loadDashboard();
+  if (name==='appointments') loadAppts();
+  if (name==='services')     loadServices();
+  if (name==='promos')       loadPromos();
+  if (name==='gallery')      loadGallery();
+  if (name==='contacts')     loadContacts();
+}
+document.querySelectorAll('.sb-link[data-section]').forEach(btn => {
+  btn.addEventListener('click', () => switchSection(btn.dataset.section));
+});
+
+/* ── Dashboard ── */
+async function loadDashboard() {
+  const [sR, aR] = await Promise.all([API('/api/admin/stats'), API('/api/admin/appointments')]);
+  if (sR.ok) {
+    $('st-total').textContent = sR.data.total;
+    $('st-new').textContent   = sR.data.new;
+    $('st-done').textContent  = sR.data.done;
+    $('st-svc').textContent   = sR.data.services;
+    $('st-promo').textContent = sR.data.promos;
+    if (sR.data.new > 0) {
+      $('newBadge').textContent = `${sR.data.new} новых`;
+      $('newBadge').style.display = 'inline-flex';
+      $('sb-new-count').textContent = sR.data.new;
+      $('sb-new-count').style.display = 'inline';
+    }
+  }
+  if (aR.ok) {
+    const tbody = $('dashAppts');
+    tbody.innerHTML = aR.data.slice(0,8).map(a => `
+      <tr>
+        <td>${escHtml(a.name)}</td>
+        <td>${escHtml(a.phone)}</td>
+        <td>${escHtml(a.service)}</td>
+        <td>${fmt(a.date)}</td>
+        <td><span class="status ${a.status}">${statusLabel(a.status)}</span></td>
+      </tr>`).join('');
+  }
+}
+
+function statusLabel(s) { return {new:'Новый',done:'Выполнено',cancel:'Отменено'}[s]||s }
+
+/* ── Appointments ── */
+async function loadAppts() {
+  const res = await API('/api/admin/appointments');
+  if (!res.ok) return toast(res.error,'err');
+  const tbody = $('apptsTbl');
+  tbody.innerHTML = res.data.map(a => `
+    <tr id="arow-${a.id}">
+      <td>${a.id}</td>
+      <td>${escHtml(a.name)}</td>
+      <td><a href="tel:${escHtml(a.phone)}">${escHtml(a.phone)}</a></td>
+      <td>${escHtml(a.service)}</td>
+      <td>${fmt(a.date)}</td>
+      <td>
+        <select onchange="updAppt(${a.id},this.value)" style="padding:5px 8px;border-radius:6px;border:1px solid #d4d9ec;font-size:12px">
+          <option value="new" ${a.status==='new'?'selected':''}>Новый</option>
+          <option value="done" ${a.status==='done'?'selected':''}>Выполнено</option>
+          <option value="cancel" ${a.status==='cancel'?'selected':''}>Отменено</option>
+        </select>
+      </td>
+      <td>${fmtDT(a.created_at)}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="delAppt(${a.id})">🗑</button></td>
+    </tr>`).join('');
+}
+async function updAppt(id, status) {
+  const res = await API(`/api/admin/appointments/${id}`, {method:'PATCH', body:JSON.stringify({status})});
+  if (res.ok) toast('✅ Статус обновлён'); else toast(res.error,'err');
+}
+async function delAppt(id) {
+  if (!confirm('Удалить запись?')) return;
+  const res = await API(`/api/admin/appointments/${id}`, {method:'DELETE'});
+  if (res.ok) { toast('Запись удалена'); loadAppts(); } else toast(res.error,'err');
+}
+
+/* ── Services ── */
+async function loadServices() {
+  const res = await API('/api/admin/services');
+  if (!res.ok) return;
+  const tbody = $('svcTbl');
+  tbody.innerHTML = res.data.map(s => `
+    <tr>
+      <td style="font-size:20px">${escHtml(s.icon)}</td>
+      <td>${escHtml(s.name)}</td>
+      <td>${escHtml(s.category)}</td>
+      <td>${(+s.price_from).toLocaleString('ru-RU')} руб.</td>
+      <td>
+        <label class="toggle">
+          <input type="checkbox" ${s.active?'checked':''} onchange="updSvc(${s.id},this)"/>
+          <span class="toggle-slider"></span>
+        </label>
+      </td>
+      <td><button class="btn btn-danger btn-sm" onclick="delSvc(${s.id})">🗑</button></td>
+    </tr>`).join('');
+}
+async function addService() {
+  const name  = $('svc-name').value.trim();
+  const price = +$('svc-price').value;
+  const cat   = $('svc-cat').value.trim();
+  const icon  = $('svc-icon').value.trim() || '🩺';
+  if (!name) return toast('Введите название','err');
+  const res = await API('/api/admin/services', {method:'POST', body:JSON.stringify({name,price_from:price,category:cat,icon})});
+  if (res.ok) { toast('✅ Услуга добавлена'); loadServices(); $('svc-name').value=''; $('svc-price').value=''; $('svc-cat').value=''; $('svc-icon').value=''; }
+  else toast(res.error,'err');
+}
+async function updSvc(id, cb) {
+  const res = await API(`/api/admin/services/${id}`, {method:'PATCH', body:JSON.stringify({active:cb.checked?1:0})});
+  if (!res.ok) { toast(res.error,'err'); cb.checked = !cb.checked; }
+  else toast('✅ Обновлено');
+}
+async function delSvc(id) {
+  if (!confirm('Удалить услугу?')) return;
+  const res = await API(`/api/admin/services/${id}`, {method:'DELETE'});
+  if (res.ok) { toast('Удалено'); loadServices(); } else toast(res.error,'err');
+}
+
+/* ── Promotions ── */
+async function loadPromos() {
+  const res = await API('/api/admin/promotions');
+  if (!res.ok) return;
+  const tbody = $('promoTbl');
+  tbody.innerHTML = res.data.map(p => `
+    <tr>
+      <td>${escHtml(p.title)}</td>
+      <td><small>${escHtml(p.tag)}</small></td>
+      <td><b>${escHtml(p.discount)}</b></td>
+      <td>
+        <label class="toggle">
+          <input type="checkbox" ${p.active?'checked':''} onchange="updPromo(${p.id},this)"/>
+          <span class="toggle-slider"></span>
+        </label>
+      </td>
+      <td><button class="btn btn-danger btn-sm" onclick="delPromo(${p.id})">🗑</button></td>
+    </tr>`).join('');
+}
+async function addPromo() {
+  const title    = $('promo-title').value.trim();
+  const tag      = $('promo-tag').value.trim();
+  const discount = $('promo-discount').value.trim();
+  const desc     = $('promo-desc').value.trim();
+  if (!title) return toast('Введите заголовок','err');
+  const res = await API('/api/admin/promotions', {method:'POST', body:JSON.stringify({title,tag,discount,description:desc})});
+  if (res.ok) {
+    toast('✅ Акция добавлена'); loadPromos();
+    ['promo-title','promo-tag','promo-discount','promo-desc'].forEach(id => $(id).value='');
+  } else toast(res.error,'err');
+}
+async function updPromo(id, cb) {
+  const res = await API(`/api/admin/promotions/${id}`, {method:'PATCH', body:JSON.stringify({active:cb.checked?1:0})});
+  if (!res.ok) { toast(res.error,'err'); cb.checked = !cb.checked; } else toast('✅ Обновлено');
+}
+async function delPromo(id) {
+  if (!confirm('Удалить акцию?')) return;
+  const res = await API(`/api/admin/promotions/${id}`, {method:'DELETE'});
+  if (res.ok) { toast('Удалено'); loadPromos(); } else toast(res.error,'err');
+}
+
+/* ── Gallery ── */
+async function loadGallery() {
+  const res = await API('/api/admin/gallery');
+  if (!res.ok) return;
+  const grid = $('galGrid');
+  grid.innerHTML = res.data.map(g => `
+    <div style="position:relative;border-radius:12px;overflow:hidden;border:2px solid #e8ecf4">
+      <img src="${escHtml(g.url)}" alt="${escHtml(g.alt)}"
+           style="width:100%;height:130px;object-fit:cover;display:block"
+           onerror="this.parentNode.style.background='#e8ecf4';this.style.display='none'"/>
+      <div style="padding:8px 10px;font-size:11px;color:#6b7a99">${escHtml(g.alt)||'Без подписи'}</div>
+      <button class="btn btn-danger btn-sm"
+              style="position:absolute;top:6px;right:6px;padding:4px 8px"
+              onclick="delGal(${g.id})">✕</button>
+    </div>`).join('');
+}
+async function addGallery() {
+  const url = $('gal-url').value.trim();
+  const alt = $('gal-alt').value.trim();
+  const order = +($('gal-order').value||0);
+  if (!url) return toast('Введите URL','err');
+  const res = await API('/api/admin/gallery', {method:'POST', body:JSON.stringify({url,alt,sort_order:order})});
+  if (res.ok) { toast('✅ Слайд добавлен'); loadGallery(); $('gal-url').value=''; $('gal-alt').value=''; }
+  else toast(res.error,'err');
+}
+async function delGal(id) {
+  if (!confirm('Удалить слайд?')) return;
+  const res = await API(`/api/admin/gallery/${id}`, {method:'DELETE'});
+  if (res.ok) { toast('Удалено'); loadGallery(); } else toast(res.error,'err');
+}
+
+/* ── Contacts ── */
+const CONTACT_LABELS = {
+  phone:'📞 Телефон', email:'✉️ Email', address:'📍 Адрес',
+  metro:'🚇 Метро', hours:'🕐 Режим работы',
+  whatsapp:'💬 WhatsApp ссылка', telegram:'✈️ Telegram ссылка'
+};
+async function loadContacts() {
+  const res = await API('/api/admin/contacts');
+  if (!res.ok) return;
+  const form = $('contactsForm');
+  form.innerHTML = res.data.map(c => `
+    <div>
+      <label style="font-size:12px;font-weight:600;color:#6b7a99;display:block;margin-bottom:4px">
+        ${CONTACT_LABELS[c.key]||c.key}
+      </label>
+      <input id="cont-${escHtml(c.key)}" type="text" value="${escHtml(c.value)}"
+             style="width:100%;padding:10px 12px;border:1px solid #d4d9ec;border-radius:8px;font-size:14px;outline:none"/>
+    </div>`).join('');
+}
+async function saveContacts() {
+  const inputs = $('contactsForm').querySelectorAll('input');
+  const data = {};
+  inputs.forEach(inp => { data[inp.id.replace('cont-','')] = inp.value.trim(); });
+  const res = await API('/api/admin/contacts', {method:'POST', body:JSON.stringify(data)});
+  if (res.ok) toast('✅ Контакты сохранены'); else toast(res.error,'err');
+}
+</script>
+</body>
+</html>
